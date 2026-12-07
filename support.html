@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NukeTrack support</title>
+<meta name="description" content="Help with NukeTrack: setup, fixing a site that won't load, VPNs, browser secure DNS, uninstalling and licences.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="lnav">
+  <div class="lnav-in">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="">NukeTrack</a>
+    <nav class="links scroll"><a href="index.html#trackers">Trackers</a><a href="index.html#features">Features</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a></nav>
+    <a class="btn small" href="index.html#get">Get</a>
+  </div>
+</header>
+
+<main class="band">
+  <article class="doc">
+    <h1>Support</h1>
+    <p class="lead">Email <a href="mailto:earth.studied.84@icloud.com">earth.studied.84@icloud.com</a> with your macOS version and what you were doing. Choosing <b>Open Log</b> from the NukeTrack menu and attaching the log helps.</p>
+
+    <h2>Getting started</h2>
+    <details open>
+      <summary>How do I set up NukeTrack?</summary>
+      <div><p>Drag NukeTrack into Applications and open it from there. The setup window walks you through three steps: start setup, allow NukeTrack in System Settings → General → Login Items (under Allow in the Background), then &ldquo;Getting ready to go nuclear&rdquo;, while it downloads the blocklist and checks your Mac can still look up websites. That takes up to a minute. When it says "Ads and trackers are now blocked", you're done.</p></div>
+    </details>
+    <details>
+      <summary>Setup says another DNS server is running</summary>
+      <div><p>NukeTrack needs the DNS port on your Mac to itself. If you already run AdGuard Home, Pi-hole or dnsmasq on this Mac, setup stops rather than fight it. Those tools already block ads for you; you don't need both.</p></div>
+    </details>
+    <details>
+      <summary>Where is NukeTrack after setup?</summary>
+      <div><p>In the menu bar, as a shield. A filled shield means blocking is on, a crossed-out shield means paused, and arrows mean it's busy. Click it for everything else.</p></div>
+    </details>
+
+    <h2>When something doesn't look right</h2>
+    <details open>
+      <summary>A website won't load or looks broken</summary>
+      <div><p>Choose <b>Test a Site…</b> and paste the address to see whether it's blocked and by which rule. To fix it for good, choose <b>Allow a Site…</b> and paste the address. To check quickly, choose <b>Pause for 15 Minutes</b> and reload the page.</p></div>
+    </details>
+    <details>
+      <summary>I still see ads on some pages</summary>
+      <div><p>NukeTrack blocks by address. Some ads come from the same servers as the page itself, such as YouTube video ads, and can't be blocked that way. Some sites also leave an empty space where a blocked ad was. For those, add a content blocker such as <a href="https://apps.apple.com/app/id6745342698">uBlock Origin Lite</a> in Safari. It works well alongside NukeTrack.</p></div>
+    </details>
+    <details>
+      <summary>Blocking doesn't work in one browser</summary>
+      <div><p>Some browsers can use their own "secure DNS" (DNS over HTTPS), which skips your Mac's DNS. Turn it off: in Chrome, Settings → Privacy and security → Security → Use secure DNS; in Firefox, Settings → Privacy &amp; Security → DNS over HTTPS.</p></div>
+    </details>
+    <details>
+      <summary>NukeTrack says it's paused because of a VPN</summary>
+      <div><p>Some VPNs, and Tailscale, force their own DNS while connected. NukeTrack notices, steps aside so your connection keeps working, and shows the reason in its menu. Blocking resumes when the VPN disconnects.</p></div>
+    </details>
+    <details>
+      <summary>No websites load at all</summary>
+      <div><p>NukeTrack checks every 15 seconds and puts your normal DNS back if its filter stops answering, so this should be rare. Choose <b>Pause</b> from the menu to restore normal DNS straight away, then email us with the log.</p></div>
+    </details>
+    <details>
+      <summary>Hotel or airport Wi-Fi login page won't appear</summary>
+      <div><p>NukeTrack passes lookups to the network's own DNS, so login pages normally work. If one doesn't, choose <b>Pause for 15 Minutes</b>, sign in, and blocking resumes on its own.</p></div>
+    </details>
+
+    <h2>Licences</h2>
+    <details>
+      <summary>How does the trial work?</summary>
+      <div><p>NukeTrack is free for 7 days from first launch, and the menu shows how many days are left. After that, blocking pauses and your Mac goes back to normal DNS until you buy it (A$14.95 or US$9.99) and enter your licence key. Nothing breaks.</p></div>
+    </details>
+    <details>
+      <summary>Can I use one licence on more than one Mac?</summary>
+      <div><p>Yes, up to three. To move it to a new Mac, choose <b>Licence…</b> from the NukeTrack menu on the old one, then <b>Deactivate This Mac…</b>. Or remove the old Mac in the <a href="https://polar.sh/bgd/portal">customer portal</a>.</p></div>
+    </details>
+
+    <h2>Uninstalling</h2>
+    <details>
+      <summary>How do I remove NukeTrack?</summary>
+      <div><p>Choose <b>Uninstall NukeTrack…</b> from the menu. It restores your normal DNS settings and removes its background helper. Then drag NukeTrack from Applications to the Bin.</p></div>
+    </details>
+
+    <h2>Acknowledgements</h2>
+    <p>NukeTrack's blocklist is <a href="https://github.com/hagezi/dns-blocklists">HaGeZi's Multi PRO</a>, licensed under GPL-3.0, and is downloaded from its source each week. NukeTrack includes <a href="https://thekelleys.org.uk/dnsmasq/doc.html">dnsmasq</a> 2.93 by Simon Kelley, licensed under the GPL. Its source code is available at <a href="https://thekelleys.org.uk/dnsmasq/dnsmasq-2.93.tar.gz">thekelleys.org.uk/dnsmasq/dnsmasq-2.93.tar.gz</a>, and the licence is in the app.</p>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="c">© 2026 Ben Gregson-Day</span>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+</footer>
+</body>
+</html>

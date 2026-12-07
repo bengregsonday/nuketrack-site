@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NukeTrack: nuke the trackers on your Mac</title>
+<meta name="description" content="NukeTrack blocks ads, trackers and malware sites for every app on your Mac, not just your browser. No account, no subscription. Try it free for 7 days.">
+<link rel="canonical" href="https://nuketrack.app/">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* VOICE   product launch page: confident, spare, punny headlines over short plain copy
+   IDEA    an Apple-style product page: one idea per full-width section, huge centred type
+   PICTURE the menu bar app on a Mac; a drag-to-compare shop page with and without trackers; a bento of features
+   COLOUR  black and green-black for the product moments, #f5f5f7 light bands for the story, lime-to-green "glow" accent, red for trackers
+   TYPE    system faces (SF Pro on Mac), 84px headlines tightly tracked
+   LAYOUT  sticky blurred local nav; hero before/after, trackers (white), whole Mac (dark), privacy (white), the test (black), steps (light), bento (dark), menu (light), close */
+.lt{background:#f5f5f7;color:#1d1d1f}
+.lt p{color:#424245}
+.blk{background:#000}
+.c{text-align:center}
+.hl{font-size:clamp(40px,7vw,84px);font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+.h2{font-size:clamp(34px,5vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+.lede{font-size:clamp(19px,2vw,26px);line-height:1.4;font-weight:500;letter-spacing:-.01em;max-width:34em;margin:22px auto 0;color:#b9c7bd}
+.lt .lede{color:#424245}
+.grad{background:linear-gradient(120deg,#d9f99d,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.green{color:#15803d}
+.pad{padding:clamp(72px,11vw,140px) max(5vw,16px)}
+.narrow{max-width:900px;margin:0 auto}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 28px;margin-top:30px;align-items:center}
+.more{color:var(--teal);text-decoration:none;font-size:19px;font-weight:500}
+.more:hover{text-decoration:underline}
+.lt .more{color:#15803d}
+.btn.big{min-height:52px;padding:0 28px;border-radius:999px;font-size:17px}
+.fine{color:#86868b;font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="lnav">
+  <div class="lnav-in">
+    <a class="brand" href="index.html"><img src="icon.svg" alt="">NukeTrack</a>
+    <nav class="links scroll"><a href="#trackers">Trackers</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="support.html">Support</a></nav>
+    <a class="btn small" href="#get">Get</a>
+  </div>
+</header>
+
+<style>
+.hero{padding:clamp(56px,8vw,110px) max(5vw,16px) 0;background:radial-gradient(90% 70% at 50% 0,#1d3324 0,#0a110d 55%,#000 100%)}
+.hero .stage{max-width:1180px;margin:clamp(44px,6vw,80px) auto 0}
+.laptop{padding:clamp(8px,1.1vw,14px);background:linear-gradient(#111613,#050706);border-radius:clamp(12px,1.6vw,24px) clamp(12px,1.6vw,24px) 0 0;border:1px solid rgba(255,255,255,.14);border-bottom:0;box-shadow:0 60px 120px -40px rgba(132,204,22,.32),0 30px 60px -30px rgba(0,0,0,.9)}
+.screen{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:6px;background:#0c1410}
+.deck{height:clamp(10px,1.4vw,18px);margin:0 -3%;border-radius:0 0 clamp(12px,1.6vw,22px) clamp(12px,1.6vw,22px);background:linear-gradient(#cfd6d1,#8c958f)}
+.deck::after{content:"";display:block;width:16%;height:45%;margin:0 auto;border-radius:0 0 10px 10px;background:rgba(0,0,0,.25)}
+/* What you will notice, inside the hero */
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1180px;margin:clamp(44px,6vw,72px) auto 0;text-align:left}
+.ngrid div{background:#111813;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px 28px 30px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.ngrid .ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#d9f99d,#4ade80);margin-bottom:16px}
+.ngrid .ic svg{width:24px;height:24px;stroke:#14532d;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ngrid b{display:block;font-size:21px;letter-spacing:-.015em;margin-bottom:6px;color:#fff}
+.ngrid p{font-size:16px;color:#a1a1a6}
+.cant{max-width:900px;margin:clamp(28px,4vw,40px) auto 0;padding:18px 22px;border-radius:18px;border:1px dashed rgba(255,255,255,.22);text-align:left;font-size:15px;color:#a1a1a6}
+.cant b{color:#fff}
+@media(max-width:900px){.ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ngrid{grid-template-columns:minmax(0,1fr)}}
+.notice-h{margin-top:clamp(8px,2vw,24px)}
+.notice-h .h2{max-width:14em;margin:0 auto}
+.hero .ngrid{margin-top:clamp(36px,5vw,56px)}
+.hero .notice-end{padding-bottom:clamp(64px,9vw,120px)}
+.hero .fine{text-align:center;padding:22px 0 clamp(48px,7vw,90px)}
+.hcmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.hcmp figure{margin:0}
+.tile16{position:relative;aspect-ratio:16/10;border-radius:clamp(8px,1vw,14px);overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
+.hcmp .bad .tile16{outline:3px solid #f43f5e;outline-offset:5px}
+.hcmp .good .tile16{outline:3px solid #bef264;outline-offset:5px;box-shadow:0 40px 100px -30px rgba(132,204,22,.45)}
+.hcmp figcaption{margin-top:20px}
+.hcmp figcaption b{display:block;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;color:#fff}
+.hcmp .bad figcaption b{color:#fb7185}
+.hcmp figcaption span{color:#a1a1a6;font-size:17px}
+.replay{margin:26px 0 clamp(48px,7vw,90px);border:1px solid rgba(255,255,255,.16);background:#141c17;color:#e8ece9;font:600 15px/1 inherit;font-family:inherit;padding:13px 22px;border-radius:999px;cursor:pointer}
+.replay:hover{background:#1f2a23}
+@media(max-width:700px){.hcmp{grid-template-columns:minmax(0,1fr);gap:34px}}
+</style>
+
+<section class="hero c">
+  <div class="narrow">
+    <h1 class="hl">Go nuclear <span class="grad">on trackers.</span></h1>
+    <p class="lede">NukeTrack nukes ads, trackers and malware sites for every app on your Mac, not just your browser. No account. No subscription. Nothing to fiddle with.</p>
+    <div class="ctas">
+      <a class="btn big" href="downloads/NukeTrack.dmg">Download for Mac</a>
+      <a class="more" href="#test">See the test ›</a>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="hcmp">
+      <figure class="bad"><div class="tile16" id="hb" aria-hidden="true"></div><figcaption><b>Without NukeTrack</b><span>A banner ad, clickbait, a pop-up that follows you around, and 24 trackers watching.</span></figcaption></figure>
+      <figure class="good"><div class="tile16" id="ha" aria-hidden="true"><div class="flash" id="flash"></div></div><figcaption><b>With NukeTrack</b><span>The ads are gone and 21 trackers are nuked. Just you and that throw you like the look of.</span></figcaption></figure>
+    </div>
+    <button type="button" class="replay" id="replay">Nuke &rsquo;em again ↻</button>
+  </div>
+  <div class="notice-h" id="notice">
+    <h2 class="h2">Works in the background. <span class="grad">Shows in the foreground.</span></h2>
+    <p class="lede">Once it&rsquo;s set up, you never need to open NukeTrack. You&rsquo;ll just notice the internet got a lot less annoying.</p>
+  </div>
+  <div class="notice-end">
+  <div class="ngrid">
+      <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10l8 4M16 10l-8 4"/></svg></span><b>Fewer ads.</b><p>Banner ads, pop-ups and &ldquo;sponsored stories&rdquo; from ad networks simply don&rsquo;t turn up.</p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></span><b>Fewer ads in apps.</b><p>Free apps and games that pull ads from the big mobile ad networks lose them too.</p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M4 5v14" opacity=".4"/></svg></span><b>Ads stop following you.</b><p>Look at a pair of shoes once and they won&rsquo;t chase you around the internet for a week.</p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><b>Lighter pages.</b><p>Less junk to download, so many pages feel quicker.</p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Fewer scam sites.</b><p>Known scam, phishing and malware sites won&rsquo;t open, even if you click a dodgy link by accident.</p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Nothing else.</b><p>No pop-ups from us, no reminders, no settings to babysit. The shield in the menu bar is the only sign it&rsquo;s there.</p></div>
+    </div>
+    <p class="cant"><b>What it can&rsquo;t do.</b> NukeTrack blocks ads by where they come from. Ads that come from the same place as what you&rsquo;re watching, like YouTube video ads or ads in your Facebook and Instagram feeds, still get through. Some pages also leave an empty space where an ad used to be.</p>
+  </div>
+</section>
+
+<style>
+.what{background:#fff;color:#1d1d1f}
+.what .h2{max-width:14em;margin:0 auto}
+.what .lede{color:#424245}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;max-width:1180px;margin:clamp(44px,6vw,64px) auto 0;text-align:left;position:relative}
+.flow>div{position:relative;padding:22px 26px 24px;border-radius:22px;background:#f5f5f7}
+.flow>div:not(:last-child)::after{content:"";position:absolute;right:-26px;top:50%;width:18px;height:18px;border-top:3px solid #c7c7cc;border-right:3px solid #c7c7cc;transform:translateY(-50%) rotate(45deg)}
+.flow .k{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1d1d1f;color:#fff;font-weight:700;font-size:14px;margin-bottom:12px}
+.flow b{display:block;font-size:19px;letter-spacing:-.015em;line-height:1.25;margin-bottom:6px}
+.flow p{color:#424245;font-size:15px;line-height:1.45}
+.flow .cut{position:absolute;left:-30px;top:-16px;z-index:2;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#d9f99d,#4ade80);color:#07140c;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(22,163,74,.6)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);max-width:1180px;margin:clamp(48px,6vw,72px) auto 0;text-align:left}
+.facts div{border-top:1px solid #d2d2d7;padding-top:18px}
+.facts .f{display:block;font-size:clamp(40px,4.4vw,56px);font-weight:700;letter-spacing:-.04em;line-height:1;margin-bottom:12px;color:#e11d48}
+.facts b{display:block;font-size:19px;letter-spacing:-.015em;margin-bottom:6px}
+.facts p{color:#424245;font-size:16px}
+.facts cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:#86868b}
+.facts cite a{color:#86868b}
+.what .end{max-width:34em;margin:clamp(44px,6vw,64px) auto 0;font-size:clamp(21px,2.2vw,28px);font-weight:600;letter-spacing:-.015em;line-height:1.3}
+@media(max-width:900px){.flow,.facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.flow>div::after{display:none}.flow .cut{left:20px}}
+@media(max-width:520px){.flow,.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="what pad c" id="trackers">
+  <h2 class="h2">Ever get the feeling you&rsquo;re being watched? 👀 <span class="green">You should.</span></h2>
+  <p class="lede">Every day, on pretty much every website you visit and every app you use, you&rsquo;re being tracked. Mostly by companies who want to sell you sh*t. Like a weird, creepy salesperson standing over your shoulder. It&rsquo;s how you do a quick search for something and then get bombarded with ads for it.</p>
+  <div class="flow">
+    <div><span class="k">1</span><b>You open a website or app.</b><p>News, shopping, recipes, games, the footy scores. Pretty much any of them.</p></div>
+    <div><span class="cut">NukeTrack stops it here</span><span class="k">2</span><b>The website or app loads trackers.</b><p>Bits of code from ad and data companies load with it. Sometimes dozens of them. You don&rsquo;t feel a thing.</p></div>
+    <div><span class="k">3</span><b>The trackers take notes.</b><p>What you looked at, how long you stayed, what you searched for, sometimes even what you typed.</p></div>
+    <div><span class="k">4</span><b>The trackers follow you.</b><p>They join up the notes from site to site into a profile of you, then sell it. That&rsquo;s why the ads follow you too.</p></div>
+  </div>
+  <div class="facts">
+    <div><span class="f">163,885</span><b>Times a year, per person.</b><p>Ad auctions broadcast data about where an Australian is and what they&rsquo;re viewing about 449 times a day. That&rsquo;s 163,885 times a year, to companies they&rsquo;ve never heard of.</p><cite><a href="https://au.reset.tech/uploads/Reset-Australia-Report-Any-Buyer-Accepted-240926-V1-WEB.pdf">Reset.Tech Australia, 2024</a></cite></div>
+    <div><span class="f">17,501</span><b>Ways to label you.</b><p>One data seller offers 17,501 categories of Australians for sale, including &ldquo;users who gamble&rdquo; and &ldquo;concerned about my cholesterol level&rdquo;.</p><cite><a href="https://au.reset.tech/uploads/Reset-Australia-Report-Any-Buyer-Accepted-240926-V1-WEB.pdf">Reset.Tech Australia, 2024</a></cite></div>
+    <div><span class="f">Typed</span><b>Not even sent.</b><p>Session recording scripts capture what you type before you press submit. Researchers caught them collecting passwords, card numbers and prescription names.</p><cite><a href="https://blog.citp.princeton.edu/2017/11/15/no-boundaries-exfiltration-of-personal-data-by-session-replay-scripts">Princeton CITP, 2017</a></cite></div>
+    <div><span class="f">78%</span><b>Feel they&rsquo;ve lost control.</b><p>78% of Australians say they have little or no control over how their personal information is collected and used.</p><cite><a href="https://www.oaic.gov.au/engage-with-us/research-and-training-resources/research/australian-community-attitudes-to-privacy-survey/australian-community-attitudes-to-privacy-survey2026/overview">OAIC privacy survey, 2026</a></cite></div>
+  </div>
+  <p class="end">NukeTrack stops the trackers from loading at all. No trackers, no notes, no profile.</p>
+</section>
+
+<style>
+.whole{background:radial-gradient(80% 80% at 50% 0,#14241a 0,#0a100c 60%)}
+.whole .h2{max-width:12em;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);max-width:1100px;margin:clamp(44px,6vw,72px) auto 0;text-align:left}
+.step{border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
+.step b{display:block;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;color:#fff;margin-bottom:6px}
+.step p{color:#a1a1a6;font-size:17px}
+.lt .step{border-top-color:#d2d2d7}
+.lt .step b{color:#1d1d1f}
+.lt .step p{color:#424245}
+.step .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1d1d1f;color:#fff;font-weight:700;font-size:16px;margin-bottom:14px}
+.why,.why:last-of-type{margin-top:16px;border:0;padding:0}
+.why summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:15px;font-weight:600;color:#15803d}
+.why summary::-webkit-details-marker{display:none}
+.why summary::before{content:"i";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#15803d;color:#fff;font:700 12px/1 Georgia,serif}
+.why summary::after,.why[open] summary::after{content:none}
+.toast{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(0,0,0,.08);box-shadow:0 12px 30px -12px rgba(0,0,0,.25);text-align:left;}
+.why[open] .toast{animation:toast .45s cubic-bezier(.2,1.2,.4,1) both}
+.toast img{width:38px;height:38px;flex:none;margin:-3px -4px 0 -4px}
+.toast b{display:block;font-size:14px;color:#1d1d1f;margin-bottom:2px}
+.lt .toast p{font-size:15px;line-height:1.45;color:#1d1d1f}
+@keyframes toast{from{opacity:0;transform:translateY(-12px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="whole pad c" id="whole">
+  <h2 class="h2">Blast radius: <span class="grad">your whole Mac.</span></h2>
+  <p class="lede">Browser extensions guard one browser. NukeTrack works at your Mac&rsquo;s DNS, the step where every app looks up an address, so trackers are stopped before a connection is even made.</p>
+  <div class="steps">
+    <div class="step"><b>Every browser.</b><p>Safari, Chrome, Firefox, Arc. Whatever you use, and however many you use.</p></div>
+    <div class="step"><b>Every app.</b><p>Ads in free apps and games, and the analytics that secretly report back on what you do.</p></div>
+    <div class="step"><b>Every inbox.</b><p>Tracking pixels in marketing emails stay dark when they come from known trackers.</p></div>
+  </div>
+</section>
+
+<section class="priv pad c" id="privacy">
+  <svg class="shield" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs><path d="M32 4 L54 12 V30 C54 45 44 55 32 60 C20 55 10 45 10 30 V12 Z" fill="url(#sg)"/><path d="M22 32 l7 7 l13 -15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2 class="h2">Your browsing. <span class="green">Your business.</span></h2>
+  <p class="lede">A blocker that tracked you would be a bad joke. NukeTrack runs on your Mac, keeps no record of the sites you visit and sends them nowhere.</p>
+  <div class="pgrid">
+    <div><b>No browsing history.</b><p>Lookups are answered on your Mac and never logged. We couldn&rsquo;t see where you go if we wanted to.</p></div>
+    <div><b>Your network&rsquo;s DNS, not ours.</b><p>Allowed lookups go to the DNS server your network already uses. We don&rsquo;t run a DNS service in the middle.</p></div>
+    <div><b>No account. No analytics.</b><p>Nothing to sign up for and no usage data, ever. Your allow and block lists stay on your Mac.</p></div>
+    <div><b>Three small check-ins.</b><p>A daily licence check, a daily look for app updates and a weekly blocklist download. That&rsquo;s the lot.</p></div>
+  </div>
+  <a class="more" href="privacy.html">Read the privacy policy ›</a>
+</section>
+
+<style>
+.compare .h2{max-width:12em;margin:0 auto}
+.ba{position:relative;max-width:1180px;margin:clamp(44px,6vw,72px) auto 0;aspect-ratio:16/10;border-radius:clamp(10px,1.4vw,18px);overflow:hidden;box-shadow:0 40px 100px -40px rgba(132,204,22,.35),0 0 0 1px rgba(255,255,255,.12)}
+.ba .layer{position:absolute;inset:0;overflow:hidden}
+.state{position:absolute;top:1.1%;right:1.4%;padding:6px 14px;border-radius:999px;font-size:clamp(11px,1.1vw,14px);font-weight:600;transition:background .4s,color .4s;pointer-events:none}
+.ba.is-before .state{background:#f43f5e;color:#fff}
+.ba.is-after .state{background:#bef264;color:#0b1a07}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(236,252,203,.95),rgba(190,242,100,.45) 35%,transparent 75%);opacity:0;pointer-events:none}
+.flash.go{animation:flash 1s ease-out}
+@keyframes flash{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
+.seg{display:inline-flex;gap:4px;padding:4px;margin-top:28px;border-radius:999px;background:#1a1d1b;border:1px solid rgba(255,255,255,.1)}
+.seg button{border:0;background:transparent;color:#c7d0c9;font:600 16px/1 inherit;font-family:inherit;padding:13px 22px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#f43f5e;color:#fff}
+.seg button.nuke[aria-pressed=true]{background:linear-gradient(135deg,#d9f99d,#4ade80);color:#07140c}
+.capts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);max-width:1180px;margin:28px auto 0;text-align:left}
+.capts b{display:block;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;color:#fff}
+.capts span{color:#a1a1a6;font-size:17px}
+.capts .bad b{color:#fb7185}
+.compare .fine{max-width:760px;margin:30px auto 0}
+@media(max-width:640px){.capts{grid-template-columns:minmax(0,1fr)}}
+
+/* The shop page, drawn at 1280 x 800 and scaled to fit */
+.canvas{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;text-align:left;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:#1f1d1a}
+.win{position:absolute;inset:0;background:#fbfaf7;display:flex;flex-direction:column}
+.chrome{height:52px;flex:none;display:flex;align-items:center;gap:18px;padding:0 18px;background:#ecebe9;border-bottom:1px solid #d9d7d3}
+.lights{display:flex;gap:8px}.lights i{width:13px;height:13px;border-radius:50%;background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.url{flex:1;max-width:560px;margin:0 auto;height:32px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:#3c3b38;box-shadow:inset 0 0 0 1px #dedcd8}
+.url svg{width:11px;height:11px}
+.pane{flex:1;display:grid;grid-template-columns:860px 420px;min-height:0}
+.page{position:relative;overflow:hidden}
+.snav{height:66px;display:flex;align-items:center;gap:28px;padding:0 36px;border-bottom:1px solid #ebe8e2;font-size:15px;color:#5c5852}
+.logo{font:600 24px/1 Georgia,"Times New Roman",serif;color:#2d3b2f;margin-right:auto;letter-spacing:-.01em}
+.prod{display:grid;grid-template-columns:340px 1fr;gap:36px;padding:30px 36px}
+.photo{height:340px;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 3px,transparent 3px 7px),repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 2px,transparent 2px 6px),linear-gradient(150deg,#c9b8a0,#a38b6d 55%,#8a735a);position:relative}
+.photo::after{content:"";position:absolute;left:18%;right:18%;bottom:14%;height:32%;border-radius:10px 10px 4px 4px;background:linear-gradient(#e8e0d2,#d3c7b4);box-shadow:0 10px 20px rgba(0,0,0,.18)}
+.crumb{font-size:13px;color:#8a857d;letter-spacing:.04em;text-transform:uppercase}
+.prod h5{margin:10px 0 6px;font:600 34px/1.1 Georgia,serif;letter-spacing:-.01em;color:#22201c}
+.price{font-size:24px;font-weight:600;color:#2d3b2f}
+.sw{display:flex;gap:10px;margin:18px 0}.sw i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.add{display:inline-block;margin-top:4px;padding:13px 28px;border-radius:999px;background:#2d3b2f;color:#fff;font-size:15px;font-weight:600}
+.desc{margin-top:18px;font-size:15px;line-height:1.55;color:#5c5852;max-width:400px}
+.also{padding:6px 36px 30px}
+.also h6,.chum h6{margin:0 0 12px;font-size:15px;font-weight:600;color:#3c3934}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards div{height:120px;border-radius:12px}
+.ad{transition:height .6s cubic-bezier(.6,0,.3,1),max-height .6s cubic-bezier(.6,0,.3,1),margin .6s,padding .6s,opacity .4s,transform .5s}
+.leader{padding-left:120px;margin:16px 36px 0;height:84px;overflow:hidden;border-radius:6px;background:repeating-linear-gradient(135deg,#ffde3b 0 22px,#ffd000 22px 44px);color:#c1121f;display:flex;align-items:center;justify-content:center;gap:24px;font:900 30px/1 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;position:relative}
+.after .leader{height:0;margin-top:0;opacity:0}
+.leader small{font:700 12px/1 system-ui;background:#c1121f;color:#fff;padding:6px 10px;border-radius:4px;letter-spacing:.06em}
+.adch{position:absolute;top:4px;right:6px;font:600 10px/1 system-ui;color:#7a6a00;text-transform:none;letter-spacing:0}
+.tagx{position:absolute;left:12px;top:12px;z-index:3;padding:7px 14px;border-radius:999px;background:#e11d48;color:#fff;font:700 22px/1 -apple-system,system-ui,sans-serif;letter-spacing:0;text-transform:none;font-style:normal;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.chum h6{position:relative}.chum .tagx{position:static;display:inline-block;margin-left:14px;vertical-align:middle}
+.pop .tagx{top:-22px;left:16px}
+.chum{padding:4px 36px 24px;max-height:240px;overflow:hidden}
+.after .chum{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
+.chum .cards div{height:auto;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;line-height:1.3;color:#22201c}
+.chum .cards i{display:block;height:92px;border-radius:8px}
+.chum h6 span{font-weight:400;color:#9a958d;font-size:12px;margin-left:8px}
+.pop{position:absolute;right:22px;bottom:22px;width:300px;padding:20px 22px;border-radius:14px;background:#22201c;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.35);font-size:15px;line-height:1.4}
+.pop b{display:block;font-size:18px;margin-bottom:6px}
+.pop .t{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:8px;background:#f43f5e;font-weight:700;font-variant-numeric:tabular-nums}
+.after .pop{opacity:0;transform:scale(.85) translateY(24px)}
+.pop .x{position:absolute;top:10px;right:14px;color:#9a958d;font-size:18px}
+.net{background:#131614;color:#e8ece9;padding:24px 22px 16px;display:flex;flex-direction:column;min-height:0;border-left:1px solid #2a2f2c}
+.net .k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8c968f}
+.net .n{display:flex;align-items:baseline;gap:12px;margin:8px 0 2px}
+.net .n b{font-size:52px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.net .n span{font-size:16px;color:#c3cbc5;line-height:1.25}
+.before .net .n b{color:#fb7185}
+.after .net .n b{color:#bef264}
+.net .sub{font-size:13px;color:#8c968f;min-height:18px}
+.net ul{list-style:none;margin:14px 0 0;padding:0;font-size:13.5px}
+.net li{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:10px;height:24.5px;border-top:1px solid rgba(255,255,255,.05)}
+.net li i{width:8px;height:8px;border-radius:50%;background:#f43f5e;transition:background .3s}
+.net li code{font:12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#dfe5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:line-through;text-decoration-color:transparent;transition:color .3s,text-decoration-color .3s}
+.net li span{position:relative;display:grid;justify-items:end}
+.net li em{grid-area:1/1;font-style:normal;font-size:12px;color:#8c968f;white-space:nowrap;transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.net li em.p{padding:3px 8px;border-radius:999px;font-weight:600;font-size:11px;opacity:0;transform:scale(.5)}
+.net li.x em.p{background:#bef264;color:#0b1a07}
+.net li.ok em.p{background:#2c332f;color:#c3cbc5}
+.after .net li i,.after .net li code,.after .net li em{transition-delay:calc(var(--i) * 55ms)}
+.after .net li.x i{background:#4b524e}
+.after .net li.ok i{background:#8c968f}
+.after .net li.x code{color:#5f6862;text-decoration-color:rgba(190,242,100,.75)}
+.after .net li em.w{opacity:0}
+.after .net li em.p{opacity:1;transform:none}
+.static *{transition:none!important}
+.before.play .net li{animation:ping .35s both;animation-delay:calc(var(--i) * 90ms)}
+@keyframes ping{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+</style>
+
+<style>
+.test .h2{max-width:13em;margin:0 auto}
+.test .lede code{font-size:.8em;color:#e8ece9;background:#141c17;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:1px 6px}
+.drows{max-width:1000px;margin:clamp(44px,6vw,72px) auto 0;display:grid;gap:clamp(26px,4vw,44px);text-align:left}
+.drow{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center}
+.drow .n{display:block;font-size:clamp(48px,6vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.drow .n small{font-size:.38em;letter-spacing:0;color:#86868b;font-weight:600}
+.drow span{display:block;color:#a1a1a6;font-size:17px;margin-top:6px}
+.dd{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:clamp(4px,.7vw,9px)}
+.dd i{aspect-ratio:1;border-radius:50%;background:#262b28;transition:background .35s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s}
+.dd i.on{background:#bef264;box-shadow:0 0 14px rgba(190,242,100,.55);transform:scale(1.08)}
+.dd i.miss{background:#f43f5e}
+.dd i.skip{background:#5b635e}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:34px;color:#a1a1a6;font-size:15px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:0}
+.more650{margin-top:clamp(48px,6vw,72px)}
+.more650 p{color:#a1a1a6;font-size:clamp(19px,2vw,24px);margin-top:10px}
+.test .fine{max-width:760px;margin:36px auto 0}
+@media(max-width:700px){.drow{grid-template-columns:minmax(0,1fr);gap:14px}.dd{grid-template-columns:repeat(11,minmax(0,1fr))}}
+</style>
+
+<section class="blk pad test c" id="test">
+  <h2 class="h2">Hiding in plain sight. <span class="grad">Not any more.</span></h2>
+  <p class="lede">Trackers dodge simple blockers by giving every shop its own address, like <code>yourshop.api.useinsider.com</code>. A simple blocker only matches exact names. Every NukeTrack rule covers every address underneath it.</p>
+  <div class="drows" id="drows">
+    <div class="drow"><div><b class="n" style="color:#d2d2d7">2<small> of 21</small></b><span>Simple blocker</span></div><div class="dd" data-on="2" data-skip="0"></div></div>
+    <div class="drow"><div><b class="n grad">15<small> of 21</small></b><span>NukeTrack</span></div><div class="dd" data-on="15" data-skip="6"></div></div>
+  </div>
+  <div class="legend"><span><i style="background:#bef264"></i>Blocked</span><span><i style="background:#f43f5e"></i>Got through</span><span><i style="background:#5b635e"></i>Left alone on purpose: it also delivers the page</span></div>
+  <div class="more650"><div class="big grad">650% more</div><p>trackers nuked than a simple blocker.</p></div>
+  <p class="fine">The test: 21 tracker addresses seen on real shopping sites. The simple blocker is the Mac&rsquo;s hosts file with a widely used public blocklist. NukeTrack uses wildcard rules with the HaGeZi Multi PRO list.</p>
+</section>
+
+<section class="lt pad c" id="how">
+  <h2 class="h2">Install. Approve. <span class="green">Forget it&rsquo;s there.</span></h2>
+  <p class="lede">No Terminal, no settings to tune, no list to maintain.</p>
+  <div class="steps">
+    <div class="step"><span class="num">1</span><b>Drag it in.</b><p>Open the download and drag NukeTrack into Applications.</p></div>
+    <div class="step"><span class="num">2</span><b>Approve once.</b><p>Allow NukeTrack in System Settings → General → Login Items. It&rsquo;s a one-time approval and may ask for your Mac password.</p>
+      <details class="why">
+        <summary>Why does NukeTrack ask for this?</summary>
+        <div class="toast">
+          <img src="icon.svg" alt="">
+          <p>NukeTrack is like a bouncer at your Mac&rsquo;s front door. It checks every website your apps try to visit and turns the trackers away. Your Mac only lets someone stand at that door if you say yes. So NukeTrack asks once. That&rsquo;s all it does there, and you can remove it any time.</p>
+        </div>
+      </details></div>
+    <div class="step"><span class="num">3</span><b>Done.</b><p>NukeTrack fetches its list and checks your connection, which takes under a minute. Then it sits in the menu bar and stays out of your way.</p></div>
+  </div>
+</section>
+
+<style>
+.priv{background:#fff;color:#1d1d1f}
+.priv .shield{width:64px;height:64px;margin:0 auto 18px;display:block}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);max-width:1180px;margin:clamp(40px,5vw,60px) auto 0;text-align:left}
+.pgrid div{border-top:1px solid #d2d2d7;padding-top:18px}
+.pgrid b{display:block;font-size:21px;letter-spacing:-.015em;margin-bottom:6px}
+.pgrid p{color:#424245;font-size:16px}
+.priv .more{display:inline-block;margin-top:36px;color:#15803d}
+.priv .lede{color:#424245}
+@media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.bento-sec{background:#0b100d}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;max-width:1180px;margin:clamp(44px,6vw,72px) auto 0}
+.tile{background:#141c17;border:1px solid rgba(255,255,255,.08);border-radius:28px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:10px;overflow:hidden;min-height:300px;text-align:left}
+.tile h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.025em;line-height:1.1}
+.tile p{color:#a1a1a6;font-size:17px}
+.tile .art{margin-top:auto;padding-top:22px}
+.t-a{grid-column:span 4}.t-b{grid-column:span 2}.t-c{grid-column:span 2}.t-d{grid-column:span 2}.t-e{grid-column:span 2}.t-f{grid-column:span 3}.t-g{grid-column:span 3}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t-a,.t-f,.t-g{grid-column:span 2}.t-b,.t-c,.t-d,.t-e{grid-column:span 1}}
+@media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.bento>*{grid-column:span 1!important}}
+.big{font-size:clamp(56px,7vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.tree{font:15px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c3cbc5}
+.tree b{color:#bef264;font-weight:600}
+.tree s{color:#6b746e;text-decoration-color:#bef264}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills span{padding:10px 16px;border-radius:999px;background:#1f2a23;border:1px solid rgba(255,255,255,.08);font-size:16px;color:#e8ece9}
+.pills span.on{background:linear-gradient(135deg,#d9f99d,#4ade80);color:#07140c;font-weight:600;border-color:transparent}
+</style>
+
+<section class="bento-sec pad c" id="features">
+  <h2 class="h2">Small app. <span class="grad">Big bang.</span></h2>
+  <p class="lede">Everything NukeTrack does, at a glance.</p>
+  <div class="bento">
+    <article class="tile t-a">
+      <h3>One rule. Every subdomain.</h3>
+      <p>Trackers spin up a fresh address for every customer. NukeTrack&rsquo;s rules are wildcards, so blocking one name blocks everything beneath it.</p>
+      <div class="art tree">
+        <div><b>✕ api.useinsider.com</b></div>
+        <div>&nbsp;&nbsp;├ <s>yourshop.api.useinsider.com</s></div>
+        <div>&nbsp;&nbsp;├ <s>anothershop.api.useinsider.com</s></div>
+        <div>&nbsp;&nbsp;└ <s>whatever-they-dream-up-next.api.useinsider.com</s></div>
+      </div>
+    </article>
+    <article class="tile t-b">
+      <h3>About 225,000 domains.</h3>
+      <p>Ads, trackers, telemetry, scams and malware, from the respected HaGeZi Multi PRO list. Curated so sites don&rsquo;t break.</p>
+      <div class="art big grad">225k</div>
+    </article>
+    <article class="tile t-c">
+      <h3>Fresh every Sunday.</h3>
+      <p>The list updates itself each week. Want it now? Choose Update Blocklist Now from the menu.</p>
+      <div class="art big grad">52<span style="font-size:.4em;letter-spacing:0"> a year</span></div>
+    </article>
+    <article class="tile t-d">
+      <h3>Never leaves you offline.</h3>
+      <p>A watchdog checks every 15 seconds. If anything goes wrong, your Mac goes straight back to normal DNS until it&rsquo;s fixed.</p>
+      <div class="art big grad">15<span style="font-size:.4em;letter-spacing:0"> sec</span></div>
+    </article>
+    <article class="tile t-e">
+      <h3>Hotel Wi-Fi? No dramas.</h3>
+      <p>NukeTrack uses whatever DNS your network provides, so login pages at hotels, airports and cafés still work. VPN taking over? It steps aside and tells you.</p>
+      <div class="art pills"><span class="on">Home</span><span class="on">Hotel</span><span class="on">Airport</span><span class="on">Café</span></div>
+    </article>
+    <article class="tile t-f">
+      <h3>Pause when you need to.</h3>
+      <p>A site misbehaving? Pause blocking for 15 minutes, an hour, or until you turn it back on.</p>
+      <div class="art pills"><span>Pause</span><span class="on">15 Minutes</span><span>1 Hour</span></div>
+    </article>
+    <article class="tile t-g">
+      <h3>Broken site? Two clicks.</h3>
+      <p>Paste the address into Allow a Site and it&rsquo;s fixed for good. Spotted something the list missed? Block a Site works the same way.</p>
+      <div class="art pills"><span class="on">Allow a Site…</span><span>Block a Site…</span><span>Test a Site…</span></div>
+    </article>
+  </div>
+</section>
+
+<style>
+.mstage{max-width:1100px;margin:clamp(44px,6vw,72px) auto 0}
+.kb{max-width:900px;margin:clamp(40px,5vw,64px) auto 0;text-align:left}
+.kb div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #d2d2d7;font-size:19px}
+.kb div span{color:#1d1d1f}
+.kb kbd{background:#fff;border-color:#d2d2d7;color:#1d1d1f;font:500 15px/1.4 -apple-system,system-ui,sans-serif;padding:5px 12px}
+@media(max-width:520px){.kb div{flex-direction:column;align-items:flex-start;gap:8px}}
+</style>
+
+<section class="lt pad c" id="menu">
+  <h2 class="h2">All the controls. <span class="green">None of the control panel.</span></h2>
+  <p class="lede">Everything lives in one menu bar icon. The shield tells you at a glance whether blocking is on, paused or busy.</p>
+  <div class="mstage">
+    <div class="laptop"><div class="screen" id="desk" role="img" aria-label="A Mac desktop. The NukeTrack menu is open in the menu bar, showing blocking is on, with options to pause, allow or block a site, and test a site. Behind it, a clean shop page in a browser."></div></div>
+    <div class="deck"></div>
+  </div>
+  <div class="kb">
+    <div><span>Take a break from blocking</span><kbd>Pause for 15 Minutes</kbd></div>
+    <div><span>Fix a site that won&rsquo;t load properly</span><kbd>Allow a Site…</kbd></div>
+    <div><span>Block something the list missed</span><kbd>Block a Site…</kbd></div>
+    <div><span>Check whether a site is blocked, and by which rule</span><kbd>Test a Site…</kbd></div>
+    <div><span>Get the latest list right now</span><kbd>Update Blocklist Now</kbd></div>
+    <div><span>Start with your Mac</span><kbd>Open at Login</kbd></div>
+  </div>
+</section>
+
+<style>
+.close{background:radial-gradient(80% 90% at 50% 100%,#1d3324 0,#0a110d 60%,#000 100%)}
+.close img{width:clamp(96px,12vw,150px);height:auto;margin-bottom:24px}
+.close .fine{margin-top:22px}
+</style>
+
+<section class="close pad c" id="get">
+  <img src="icon.svg" alt="NukeTrack icon">
+  <h2 class="hl">Stop trackers <span class="grad">in their tracks.</span></h2>
+  <p class="lede">Try NukeTrack free for 7 days. Then it&rsquo;s A$14.95 (US$9.99), once, for up to three Macs. No subscription. No account. No fuss.</p>
+  <div class="ctas">
+    <a class="btn big" href="downloads/NukeTrack.dmg">Download for Mac</a>
+    <a class="btn big" href="https://buy.polar.sh/polar_cl_XwSryjkiQhz1k54Lh2yEmbvS2sR5PMeeJVmnz4dmWpd">Buy for Mac · A$14.95</a>
+  </div>
+  <p class="fine">macOS 13 or later · Apple silicon and Intel<br>Purchases are handled by Polar, our payment provider, which takes care of payment, tax and receipts.</p>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="c">© 2026 Ben Gregson-Day</span>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+</footer>
+
+<template id="shop">
+  <div class="canvas">
+    <div class="win">
+      <div class="chrome">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="url"><svg viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="7" rx="1.5" fill="#6b6964"/><path d="M3 5V3.5a2 2 0 0 1 4 0V5" stroke="#6b6964" stroke-width="1.4" fill="none"/></svg>saltbush.example</span>
+      </div>
+      <div class="pane">
+        <div class="page">
+          <div class="snav"><span class="logo">Saltbush &amp; Co.</span><span>New in</span><span>Living</span><span>Bedroom</span><span>Sale</span><span>Bag (0)</span></div>
+          <div class="ad leader"><span class="adch">Ad ▷✕</span><span class="tagx">Banner ad</span>Mega sale <small>Flights from $49*</small> Book now!!</div>
+          <div class="prod">
+            <div class="photo"></div>
+            <div>
+              <div class="crumb">Living · Throws</div>
+              <h5>Stonewashed linen throw</h5>
+              <div class="price">$149</div>
+              <div class="sw"><i style="background:#cdbfa8"></i><i style="background:#7d8b74"></i><i style="background:#3f4a5c"></i><i style="background:#b9776a"></i></div>
+              <span class="add">Add to bag</span>
+              <p class="desc">Heavyweight European flax, washed for softness from day one. Throw it over the couch, the bed or the back seat on a road trip.</p>
+            </div>
+          </div>
+          <div class="ad chum">
+            <h6>Sponsored stories <span>Promoted links</span><em class="tagx">Clickbait ads</em></h6>
+            <div class="cards">
+              <div><i style="background:linear-gradient(135deg,#f59e0b,#ef4444)"></i>Locals are ditching their power bills with this one odd trick</div>
+              <div><i style="background:linear-gradient(135deg,#6366f1,#ec4899)"></i>The 90s TV star you won&rsquo;t recognise now</div>
+              <div><i style="background:linear-gradient(135deg,#10b981,#0ea5e9)"></i>Doctors can&rsquo;t explain why this works</div>
+            </div>
+          </div>
+          <div class="also">
+            <h6>You might also like</h6>
+            <div class="cards"><div style="background:linear-gradient(150deg,#d8d1c4,#b7ab96)"></div><div style="background:linear-gradient(150deg,#a9b3a0,#7d8b74)"></div><div style="background:linear-gradient(150deg,#d9b7ab,#b9776a)"></div></div>
+          </div>
+          <div class="ad pop"><span class="tagx">Pop-up that follows you</span><span class="x">✕</span><b>Still thinking about the linen throw?</b>We saw you looking. Take 10% off if you buy in the next <span class="t">09:59</span></div>
+        </div>
+        <div class="net">
+          <div class="k">Connections from this page</div>
+          <div class="n"><b class="cnt"></b><span class="lbl"></span></div>
+          <div class="sub"></div>
+          <ul></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style>
+/* The Mac desktop in the hero, drawn at 1440 x 900 */
+.desk{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;text-align:left;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:radial-gradient(70% 90% at 20% 100%,#3f6212 0,transparent 60%),radial-gradient(60% 80% at 90% 10%,#14532d 0,transparent 60%),linear-gradient(160deg,#0f1f17,#050a07)}
+.mbar{position:absolute;left:0;right:0;top:0;height:30px;display:flex;align-items:center;gap:22px;padding:0 18px;background:rgba(20,26,22,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#f2f5f3;font-size:14px}
+.mbar b{font-weight:700}
+.mbar .r{margin-left:auto;display:flex;align-items:center;gap:20px}
+.mbar .me{display:grid;place-items:center;width:34px;height:24px;border-radius:5px;background:rgba(255,255,255,.22)}
+.mbar svg{width:16px;height:16px}
+.dwin{position:absolute;left:70px;top:84px;width:1080px;height:675px;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.dwin .canvas{transform:scale(.84375)}
+.dwin .pane{grid-template-columns:minmax(0,1fr)}
+.dwin .net{display:none}
+.menu{position:absolute;top:36px;right:96px;width:470px;padding:6px;border-radius:12px;background:rgba(38,44,40,.82);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);color:#f0f3f1;font-size:14.5px}
+.menu div{padding:5px 12px;border-radius:6px;display:flex;justify-content:space-between}
+.menu .info{color:#a7b0aa}
+.menu .info b{color:#f0f3f1;font-weight:600}
+.menu hr{border:0;height:1px;background:rgba(255,255,255,.12);margin:5px 10px}
+.menu .hi{background:#4d7c0f}
+.menu .chev{color:#a7b0aa}
+</style>
+
+<template id="desktop">
+  <div class="desk">
+    <div class="mbar">
+      <b>Safari</b><span>File</span><span>Edit</span><span>View</span><span>History</span><span>Bookmarks</span><span>Window</span>
+      <span class="r">
+        <span class="me"><svg viewBox="0 0 16 16"><path d="M8 1.2 13.5 3v4.2c0 3.4-2.3 5.9-5.5 7.3C4.8 13.1 2.5 10.6 2.5 7.2V3Z" fill="#fff"/><path d="M8 1.2 13.5 3v4.2c0 3.4-2.3 5.9-5.5 7.3Z" fill="#bef264"/></svg></span>
+        <svg viewBox="0 0 16 16"><path d="M8 13.2 5.6 10.5a3.4 3.4 0 0 1 4.8 0Zm-4.6-4.9a6.3 6.3 0 0 1 9.2 0l-1.1 1.2a4.7 4.7 0 0 0-7 0Zm-2.3-2.4a9.6 9.6 0 0 1 13.8 0L13.8 7a8 8 0 0 0-11.6 0Z" fill="#fff"/></svg>
+        <span>Mon 7 Dec&nbsp;&nbsp;2:41 pm</span>
+      </span>
+    </div>
+    <div class="dwin"></div>
+    <div class="menu">
+      <div class="info"><span><b>Blocking on</b> · 227,268 domains and everything under them</span></div>
+      <div class="info">List updated Sunday 6 December</div>
+      <hr>
+      <div>Pause</div>
+      <div class="hi">Pause for 15 Minutes</div>
+      <div>Pause for 1 Hour</div>
+      <hr>
+      <div>Allow a Site…</div>
+      <div>Block a Site…</div>
+      <div>Allowed Sites (2)<span class="chev">›</span></div>
+      <div>My Blocked Sites (0)<span class="chev">›</span></div>
+      <hr>
+      <div>Test a Site…</div>
+      <div>Update Blocklist Now</div>
+      <hr>
+      <div>✓&nbsp;Open at Login</div>
+      <div>Quit NukeTrack</div>
+    </div>
+  </div>
+</template>
+
+<script>
+{
+  // [domain, what it does, nuked?] Every domain checked against HaGeZi Multi PRO (wildcard) on 7 Dec 2026.
+  const reqs = [
+    ['www.googletagmanager.com','Tag manager',0],
+    ['securepubads.g.doubleclick.net','Ads',1],
+    ['pagead2.googlesyndication.com','Ads',1],
+    ['region1.google-analytics.com','Analytics',1],
+    ['connect.facebook.net','Social pixel',0],
+    ['static.hotjar.com','Session recording',1],
+    ['www.clarity.ms','Session recording',1],
+    ['bat.bing.com','Ad tracking',1],
+    ['sslwidget.criteo.com','Retargeting',1],
+    ['static.criteo.net','Retargeting',1],
+    ['cdn.taboola.com','Sponsored stories',1],
+    ['sb.scorecardresearch.com','Audience measurement',1],
+    ['ib.adnxs.com','Ad auction',1],
+    ['pixel.rubiconproject.com','Ad auction',1],
+    ['aax.amazon-adsystem.com','Ad auction',1],
+    ['analytics.tiktok.com','Social pixel',1],
+    ['ct.pinterest.com','Social pixel',1],
+    ['tr.snapchat.com','Social pixel',1],
+    ['px.ads.linkedin.com','Ad tracking',1],
+    ['saltbush.api.useinsider.com','Personalisation',1],
+    ['rs.fullstory.com','Session recording',1],
+    ['cdn.segment.com','Analytics',1],
+    ['dpm.demdex.net','Audience profiling',1],
+    ['static.klaviyo.com','Email marketing',0]
+  ];
+  const nuked = reqs.filter(r => r[2]).length;
+
+  const fit = (box, inner, w) => {
+    const f = () => { inner.style.transform = 'scale(' + (box.clientWidth / w) + ')'; };
+    new ResizeObserver(f).observe(box); f();
+  };
+  const shop = (after) => {
+    const c = document.getElementById('shop').content.firstElementChild.cloneNode(true);
+    const ul = c.querySelector('.net ul');
+    reqs.forEach((r, i) => {
+      const li = document.createElement('li');
+      li.className = r[2] ? 'x' : 'ok';
+      li.style.setProperty('--i', i);
+      li.innerHTML = '<i></i><code></code><span><em class="w"></em><em class="p"></em></span>';
+      li.querySelector('code').textContent = r[0];
+      li.querySelector('.w').textContent = r[1];
+      li.querySelector('.p').textContent = r[2] ? 'Nuked' : 'Allowed';
+      ul.appendChild(li);
+    });
+    c.querySelector('.cnt').textContent = after ? nuked : reqs.length;
+    c.querySelector('.lbl').innerHTML = after ? 'nuked before<br>they connected' : 'tracking and ad<br>connections';
+    c.querySelector('.sub').textContent = after ? (reqs.length - nuked) + ' allowed, because the page needs them' : 'Before you have scrolled';
+    return c;
+  };
+
+  // Hero desktop
+  const desk = document.getElementById('desk');
+  const d = document.getElementById('desktop').content.firstElementChild.cloneNode(true);
+  const dw = d.querySelector('.dwin');
+  const hs = shop(true); hs.classList.add('after', 'static'); dw.appendChild(hs);
+  desk.appendChild(d); fit(desk, d, 1440);
+
+  // Hero before / after: two copies of the same shop side by side; the right one gets nuked
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hb = document.getElementById('hb'), ha = document.getElementById('ha'), flash = document.getElementById('flash');
+  const cb = shop(false), cn = shop(false);
+  hb.appendChild(cb); ha.insertBefore(cn, flash);
+  fit(hb, cb, 1280); fit(ha, cn, 1280);
+  hb.classList.add('before'); ha.classList.add('before');
+  const cnt = cn.querySelector('.cnt'), lbl = cn.querySelector('.lbl'), sub = cn.querySelector('.sub');
+  let tick = 0, timer = 0;
+  const nuke = (a, animate) => {
+    ha.classList.toggle('after', a); ha.classList.toggle('before', !a);
+    lbl.innerHTML = a ? 'nuked before<br>they connected' : 'tracking and ad<br>connections';
+    sub.textContent = a ? (reqs.length - nuked) + ' allowed, because the page needs them' : 'Before you have scrolled';
+    clearInterval(tick);
+    if (!a || !animate) { cnt.textContent = a ? nuked : reqs.length; return; }
+    flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+    let n = 0; cnt.textContent = 0;
+    tick = setInterval(() => { n++; cnt.textContent = n; if (n >= nuked) clearInterval(tick); }, (reqs.length * 55) / nuked);
+  };
+  const run = () => {
+    clearTimeout(timer);
+    nuke(false);
+    hb.classList.remove('play'); ha.classList.remove('play'); void ha.offsetWidth;
+    hb.classList.add('play'); ha.classList.add('play');
+    timer = setTimeout(() => nuke(true, true), reqs.length * 90 + 1200);
+  };
+  if (reduce) nuke(true, false); else run();
+  document.getElementById('replay').addEventListener('click', () => reduce ? nuke(true, false) : run());
+
+  // The test: light the dots when they scroll into view
+  const drows = document.getElementById('drows');
+  drows.querySelectorAll('.dd').forEach(dd => {
+    const on = +dd.dataset.on, skip = +dd.dataset.skip;
+    dd.innerHTML = Array.from({length: 21}, () => '<i></i>').join('');
+    dd.querySelectorAll('i').forEach((el, i) => { el.dataset.k = i < on ? 'on' : i < on + skip ? 'skip' : 'miss'; });
+  });
+  const light = () => drows.querySelectorAll('.dd i').forEach((el, i) => setTimeout(() => el.classList.add(el.dataset.k), reduce ? 0 : (i % 21) * 60));
+  const io2 = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io2.disconnect(); light(); } }, {threshold: .4});
+  io2.observe(drows);
+
+  // Countdown on the retargeting pop-up, because of course it has one
+  const ts = cb.querySelector('.pop .t');
+  let s = 599;
+  if (!reduce) setInterval(() => { s = s > 0 ? s - 1 : 599; ts.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+}
+</script>
+</body>
+</html>
