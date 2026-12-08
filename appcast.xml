@@ -4,24 +4,37 @@
         <title>NukeTrack</title>
         <item>
             <title>0.1.0</title>
+            <pubDate>Tue, 08 Dec 2026 08:21:57 +0800</pubDate>
+            <link>https://nuketrack.au/</link>
+            <sparkle:version>20</sparkle:version>
+            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://nuketrack.au/updates/NukeTrack-0.1.0-20.dmg" length="2860436" type="application/octet-stream" sparkle:edSignature="cNb9X+f0w8709hhC8MJ6OOKztQel+91woRgXWvbWruZijAg13R0AVgL+8g44Xa/3FbgpN3mosTW1CzVWYnpBBg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://nuketrack.au/updates/NukeTrack20-19.delta" sparkle:deltaFrom="19" length="12358" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="avSHTVUaaaUuP1sN51C4ZxsvEBhF9Ow+A0i1R+7DF/EocZACJAYv2C9X1OlAAegbxZ9crZy68BPLOhytmJywDg=="/>
+                <enclosure url="https://nuketrack.au/updates/NukeTrack20-18.delta" sparkle:deltaFrom="18" length="12310" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="3DGJeZO67vbOARwgiAXQ3oHtffok/iA6yrZHWUmQ41fJ87IW7bpTCrDGNEv1HN07Jl61yMtWB92dqj31yoxcBw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
+            <title>0.1.0</title>
             <pubDate>Mon, 07 Dec 2026 16:34:02 +0800</pubDate>
-            <link>https://bengregsonday.github.io/nuketrack-site/</link>
+            <link>https://nuketrack.au/</link>
             <sparkle:version>19</sparkle:version>
             <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://bengregsonday.github.io/nuketrack-site/updates/NukeTrack-0.1.0-19.dmg" length="2860500" type="application/octet-stream" sparkle:edSignature="GpWpCBqZuAfxnvBhJWv9a0Z6nmOb15CdvGViauw/6dfdYYOQ/ShDp1I+hAcKqoE9iLbyGLN3z3FY1eZ3xA76Bw=="/>
+            <enclosure url="https://nuketrack.au/updates/NukeTrack-0.1.0-19.dmg" length="2860500" type="application/octet-stream" sparkle:edSignature="GpWpCBqZuAfxnvBhJWv9a0Z6nmOb15CdvGViauw/6dfdYYOQ/ShDp1I+hAcKqoE9iLbyGLN3z3FY1eZ3xA76Bw=="/>
             <sparkle:deltas>
-                <enclosure url="https://bengregsonday.github.io/nuketrack-site/updates/NukeTrack19-18.delta" sparkle:deltaFrom="18" length="11834" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="/NamSHYuFr3eABSbvxqfJw8Tt5YSH+pFawyH3K3lJwi6LBecOL5hEi9Idl5O6Wbxmhg5JONf5e6J5XOwStu5AA=="/>
+                <enclosure url="https://nuketrack.au/updates/NukeTrack19-18.delta" sparkle:deltaFrom="18" length="11834" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="/NamSHYuFr3eABSbvxqfJw8Tt5YSH+pFawyH3K3lJwi6LBecOL5hEi9Idl5O6Wbxmhg5JONf5e6J5XOwStu5AA=="/>
             </sparkle:deltas>
         </item>
         <item>
             <title>0.1.0</title>
             <pubDate>Mon, 07 Dec 2026 16:21:30 +0800</pubDate>
-            <link>https://bengregsonday.github.io/nuketrack-site/</link>
+            <link>https://nuketrack.au/</link>
             <sparkle:version>18</sparkle:version>
             <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://bengregsonday.github.io/nuketrack-site/updates/NukeTrack-0.1.0-18.dmg" length="2860541" type="application/octet-stream" sparkle:edSignature="b2ffzkZb4B45ayTYnBnTGLGyk+A0IzYaowpJvJgUupxuY5z+R3oxS2WlunvGYnw+2bEoJKAdPgBY12Di2gBOBw=="/>
+            <enclosure url="https://nuketrack.au/updates/NukeTrack-0.1.0-18.dmg" length="2860541" type="application/octet-stream" sparkle:edSignature="b2ffzkZb4B45ayTYnBnTGLGyk+A0IzYaowpJvJgUupxuY5z+R3oxS2WlunvGYnw+2bEoJKAdPgBY12Di2gBOBw=="/>
         </item>
     </channel>
 </rss>
