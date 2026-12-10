@@ -1,0 +1,20 @@
+# NukeTrack
+
+> NukeTrack is a Mac app that blocks ads, trackers and malware sites for every app on the Mac, not just the browser. It filters DNS on the Mac itself, so trackers are stopped before a connection is made. No account, no subscription, no browsing logs.
+
+- How it works: runs a local DNS filter (dnsmasq) on the Mac with the HaGeZi Multi PRO blocklist, about 225,000 domains of ads, trackers, telemetry, scams and malware. Rules are wildcards, so blocking one domain blocks every subdomain under it. The list updates weekly. Allowed lookups go to the DNS server the network already uses; there is no NukeTrack DNS service in the middle.
+- Coverage: every browser (Safari, Chrome, Firefox, Arc), ads and analytics in other apps and games, and tracking pixels in email from known trackers.
+- Limits: it blocks by domain, so ads served from the same domain as the content (YouTube video ads, Facebook and Instagram feed ads) still get through. Browsers using their own DNS over HTTPS bypass it until that is turned off. Some VPNs force their own DNS; NukeTrack pauses while they are connected. It will not run alongside another DNS server on the same Mac (AdGuard Home, Pi-hole, dnsmasq).
+- Reliability: a watchdog checks every 15 seconds and restores normal DNS if the filter stops answering. Pause for 15 minutes or 1 hour, Allow a Site, Block a Site and Test a Site from the menu bar.
+- Setup: drag into Applications, approve once in System Settings → General → Login Items. No Terminal.
+- Requirements: macOS 13 or later, Apple silicon and Intel.
+- Price: 7-day free trial, then a one-time A$14.95 (US$9.99) licence for up to three Macs, sold through Polar. No subscription. After the trial, blocking pauses and the Mac returns to normal DNS until a licence key is entered.
+- Privacy: no account, no analytics, lookups are never logged. Network use is limited to a daily licence check, a daily update check and a weekly blocklist download.
+- Made in Australia by Ben Gregson-Day. Support: support@nuketrack.au
+
+## Pages
+
+- [Home](https://nuketrack.au/): features, how it works, the tracker test and pricing
+- [Support](https://nuketrack.au/support.html): setup, troubleshooting, licences and uninstalling
+- [Privacy policy](https://nuketrack.au/privacy.html): exactly what NukeTrack sends, and to whom
+- [Download](https://nuketrack.au/downloads/NukeTrack.dmg): latest notarised DMG
