@@ -36,10 +36,10 @@
     },
     {
      "@type": "Question",
-     "name": "Setup says another DNS server is running",
+     "name": "Setup says another DNS server is using the address NukeTrack needs",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "NukeTrack needs the DNS port on your Mac to itself. If you already run AdGuard Home, Pi-hole or dnsmasq on this Mac, setup stops rather than fight it. Those tools already block ads for you; you don't need both."
+      "text": "NukeTrack works alongside another DNS server on the same Mac, such as AdGuard Home, Pi-hole or dnsmasq. It needs just one address to itself: 127.0.0.1, port 53. If the other server is using that address, setup stops and changes nothing. Set the other server to listen on all addresses or on your Mac's network address instead, or turn it off, then run setup again."
      }
     },
     {
@@ -152,8 +152,8 @@
       <div><p>Drag NukeTrack into Applications and open it from there. The setup window walks you through three steps: start setup, allow NukeTrack in System Settings → General → Login Items (under Allow in the Background), then &ldquo;Getting ready to go nuclear&rdquo;, while it downloads the blocklist and checks your Mac can still look up websites. That takes up to a minute. When it says "Ads and trackers are now blocked", you're done.</p></div>
     </details>
     <details>
-      <summary>Setup says another DNS server is running</summary>
-      <div><p>NukeTrack needs the DNS port on your Mac to itself. If you already run AdGuard Home, Pi-hole or dnsmasq on this Mac, setup stops rather than fight it. Those tools already block ads for you; you don't need both.</p></div>
+      <summary>Setup says another DNS server is using the address NukeTrack needs</summary>
+      <div><p>NukeTrack works alongside another DNS server on the same Mac, such as AdGuard Home, Pi-hole or dnsmasq. It needs just one address to itself: 127.0.0.1, port 53. If the other server is using that address, setup stops and changes nothing. Set the other server to listen on all addresses or on your Mac's network address instead, or turn it off, then run setup again.</p></div>
     </details>
     <details>
       <summary>Where is NukeTrack after setup?</summary>
