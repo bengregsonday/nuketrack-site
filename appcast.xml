@@ -3,6 +3,22 @@
     <channel>
         <title>NukeTrack</title>
         <item>
+            <title>1.0.0</title>
+            <pubDate>Fri, 11 Dec 2026 07:56:37 +0800</pubDate>
+            <link>https://nuketrack.au/</link>
+            <sparkle:version>25</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://nuketrack.au/updates/NukeTrack-1.0.0-25.dmg" length="2897357" type="application/octet-stream" sparkle:edSignature="rcAmjpf2EluS1dXeewOroJozmSqWEOg6kg3yUtaOi4JzCBp0RHnntqsQz7IQqLz2D2bfsB5ifU0lU8oUheLjBA=="/>
+            <sparkle:deltas>
+                <enclosure url="https://nuketrack.au/updates/NukeTrack25-24.delta" sparkle:deltaFrom="24" length="12286" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="69UtVaW4m09IBdWrMHZZ/M76U3M2fSUUoqkY4VCMMuJ56rx29sxrLwIJlCF5+fe1bytl3qhQeWu2R67DMsfvAA=="/>
+                <enclosure url="https://nuketrack.au/updates/NukeTrack25-21.delta" sparkle:deltaFrom="21" length="111410" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="tcIZgyZys94nxZAKMqNVxl/qpoLXwz2LQ7pvBCeJOb3gk22MzjtQ8Tf8fgZd3moJJ0uzxAFP5rMXSL9jQA48Bg=="/>
+                <enclosure url="https://nuketrack.au/updates/NukeTrack25-20.delta" sparkle:deltaFrom="20" length="125782" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="BbERS+yT0hdiedPbrZz7buKYl+WRJEe524AP8wFZli59QGpzGSl+EOVB048yQ92LxRXqC7T9UjQDiFUy2laiAg=="/>
+                <enclosure url="https://nuketrack.au/updates/NukeTrack25-19.delta" sparkle:deltaFrom="19" length="126038" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Jd82tVm5F99h7YFtpkJClPQSSy7OXtYKrnS84kpGmLE90arBE2oa53NAVuq3KFxBfdMWkc5Pu7pp6XsJF5JNBA=="/>
+                <enclosure url="https://nuketrack.au/updates/NukeTrack25-18.delta" sparkle:deltaFrom="18" length="125914" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="XDTbCepgFh0NC/M/cpWOkhPjzfXLGErLqimhvIcldNbZOBhteyGqh2X0p71koddpZ4+bGcKThfVydnlxd1MjAA=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.1.0</title>
             <pubDate>Fri, 11 Dec 2026 07:32:53 +0800</pubDate>
             <link>https://nuketrack.au/</link>
@@ -29,19 +45,6 @@
                 <enclosure url="https://nuketrack.au/updates/NukeTrack21-20.delta" sparkle:deltaFrom="20" length="91290" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="skplWziuUy9oYDtLbCRjwecEkXCsG40Y5XWidpReYJ8w46ccnXtAd46wO8IHiOhDnc1yNzQeobVxpyhPwxwoAA=="/>
                 <enclosure url="https://nuketrack.au/updates/NukeTrack21-19.delta" sparkle:deltaFrom="19" length="91110" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="BTY3qGc7MXOuVrcMQH2fhT2glhoJakzFXL1paxJA5XfaPmdWi30RYvvt+09D0w0/v41q92ejinSCeUuQr/HDAQ=="/>
                 <enclosure url="https://nuketrack.au/updates/NukeTrack21-18.delta" sparkle:deltaFrom="18" length="91658" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Ml/3PtHDhKrwBSKzjbQ+VpiDxnX3hyFDtC7sSqGHnRv5/oE16e9uaYN74xKh8sFw/ONSE1B0WUtT4HUDTiL7DA=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>0.1.0</title>
-            <pubDate>Tue, 08 Dec 2026 08:21:57 +0800</pubDate>
-            <link>https://nuketrack.au/</link>
-            <sparkle:version>20</sparkle:version>
-            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://nuketrack.au/updates/NukeTrack-0.1.0-20.dmg" length="2860436" type="application/octet-stream" sparkle:edSignature="cNb9X+f0w8709hhC8MJ6OOKztQel+91woRgXWvbWruZijAg13R0AVgL+8g44Xa/3FbgpN3mosTW1CzVWYnpBBg=="/>
-            <sparkle:deltas>
-                <enclosure url="https://nuketrack.au/updates/NukeTrack20-19.delta" sparkle:deltaFrom="19" length="12358" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="avSHTVUaaaUuP1sN51C4ZxsvEBhF9Ow+A0i1R+7DF/EocZACJAYv2C9X1OlAAegbxZ9crZy68BPLOhytmJywDg=="/>
-                <enclosure url="https://nuketrack.au/updates/NukeTrack20-18.delta" sparkle:deltaFrom="18" length="12310" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="3DGJeZO67vbOARwgiAXQ3oHtffok/iA6yrZHWUmQ41fJ87IW7bpTCrDGNEv1HN07Jl61yMtWB92dqj31yoxcBw=="/>
             </sparkle:deltas>
         </item>
     </channel>
