@@ -1,0 +1,6 @@
+# Search engines and AI crawlers are welcome.
+User-agent: *
+Allow: /
+Disallow: /updates/
+
+Sitemap: https://nuketrack.au/sitemap.xml

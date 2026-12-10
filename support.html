@@ -5,6 +5,128 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NukeTrack support</title>
 <meta name="description" content="Help with NukeTrack: setup, fixing a site that won't load, VPNs, browser secure DNS, uninstalling and licences.">
+<link rel="canonical" href="https://nuketrack.au/support.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NukeTrack">
+<meta property="og:title" content="NukeTrack support">
+<meta property="og:description" content="Help with NukeTrack: setup, fixing a site that won't load, VPNs, browser secure DNS, uninstalling and licences.">
+<meta property="og:url" content="https://nuketrack.au/support.html">
+<meta property="og:image" content="https://nuketrack.au/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NukeTrack for Mac: go nuclear on trackers">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "@id": "https://nuketrack.au/support.html#faq",
+   "url": "https://nuketrack.au/support.html",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I set up NukeTrack?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Drag NukeTrack into Applications and open it from there. The setup window walks you through three steps: start setup, allow NukeTrack in System Settings → General → Login Items (under Allow in the Background), then “Getting ready to go nuclear”, while it downloads the blocklist and checks your Mac can still look up websites. That takes up to a minute. When it says \"Ads and trackers are now blocked\", you're done."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Setup says another DNS server is using the address NukeTrack needs",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NukeTrack works alongside another DNS server on the same Mac, such as AdGuard Home, Pi-hole or dnsmasq. It needs just one address to itself: 127.0.0.1, port 53. If the other server is using that address, setup stops and changes nothing. Set the other server to listen on all addresses or on your Mac's network address instead, or turn it off, then run setup again."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is NukeTrack after setup?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In the menu bar, as a shield. A filled shield means blocking is on, a crossed-out shield means paused, and arrows mean it's busy. Click it for everything else."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "A website won't load or looks broken",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Choose Test a Site… and paste the address to see whether it's blocked and by which rule. To fix it for good, choose Allow a Site… and paste the address. To check quickly, choose Pause for 15 Minutes and reload the page."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I still see ads on some pages",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NukeTrack blocks by address. Some ads come from the same servers as the page itself, such as YouTube video ads, and can't be blocked that way. Some sites also leave an empty space where a blocked ad was. For those, add a content blocker such as uBlock Origin Lite in Safari. It works well alongside NukeTrack."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Blocking doesn't work in one browser",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Some browsers can use their own \"secure DNS\" (DNS over HTTPS), which skips your Mac's DNS. Turn it off: in Chrome, Settings → Privacy and security → Security → Use secure DNS; in Firefox, Settings → Privacy & Security → DNS over HTTPS."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "NukeTrack says it's paused because of a VPN",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Some VPNs, and Tailscale, force their own DNS while connected. NukeTrack notices, steps aside so your connection keeps working, and shows the reason in its menu. Blocking resumes when the VPN disconnects."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "No websites load at all",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NukeTrack checks every 15 seconds and puts your normal DNS back if its filter stops answering, so this should be rare. Choose Pause from the menu to restore normal DNS straight away, then email us with the log."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hotel or airport Wi-Fi login page won't appear",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NukeTrack passes lookups to the network's own DNS, so login pages normally work. If one doesn't, choose Pause for 15 Minutes, sign in, and blocking resumes on its own."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does the trial work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NukeTrack is free for 7 days from first launch, and the menu shows how many days are left. After that, blocking pauses and your Mac goes back to normal DNS until you buy it (A$14.95 or US$9.99) and enter your licence key. Nothing breaks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use one licence on more than one Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, up to three. To move it to a new Mac, choose Licence… from the NukeTrack menu on the old one, then Deactivate This Mac…. Or remove the old Mac in the customer portal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I remove NukeTrack?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Choose Uninstall NukeTrack… from the menu. It restores your normal DNS settings and removes its background helper. Then drag NukeTrack from Applications to the Bin."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -30,8 +152,8 @@
       <div><p>Drag NukeTrack into Applications and open it from there. The setup window walks you through three steps: start setup, allow NukeTrack in System Settings → General → Login Items (under Allow in the Background), then &ldquo;Getting ready to go nuclear&rdquo;, while it downloads the blocklist and checks your Mac can still look up websites. That takes up to a minute. When it says "Ads and trackers are now blocked", you're done.</p></div>
     </details>
     <details>
-      <summary>Setup says another DNS server is running</summary>
-      <div><p>NukeTrack needs the DNS port on your Mac to itself. If you already run AdGuard Home, Pi-hole or dnsmasq on this Mac, setup stops rather than fight it. Those tools already block ads for you; you don't need both.</p></div>
+      <summary>Setup says another DNS server is using the address NukeTrack needs</summary>
+      <div><p>NukeTrack works alongside another DNS server on the same Mac, such as AdGuard Home, Pi-hole or dnsmasq. It needs just one address to itself: 127.0.0.1, port 53. If the other server is using that address, setup stops and changes nothing. Set the other server to listen on all addresses or on your Mac's network address instead, or turn it off, then run setup again.</p></div>
     </details>
     <details>
       <summary>Where is NukeTrack after setup?</summary>
